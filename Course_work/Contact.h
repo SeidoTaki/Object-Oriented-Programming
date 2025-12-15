@@ -4,38 +4,41 @@
 
 #ifndef CONTACT_H
 #define CONTACT_H
-#include <string>
-#include <vector>
+#include <QDebug>
+#include <QFile>
+#include <QTextStream>
+#include <QString>
+#include <QList>
 #include "BirthDate.h"
 
 
 class Contact {
-    std::string m_FirstName;
-    std::string m_LastName;
-    std::string m_Surname;
-    std::string m_email;
-    std::vector <std::string> m_number;
+    QString m_FirstName;
+    QString m_LastName;
+    QString m_Surname;
+    QString m_email;
+    QList <QString> m_number;
     static int index ;
     BirthDate birthDate;
     public:
     //Конструкторы
     Contact();
-    Contact(std::string &FirstName, std::string &LastName,
-        std::string &Surname, std::string &email,
-        std::string &number,  int year,  int month,  int day);
+    Contact(QString &FirstName, QString &LastName,
+        QString &Surname, QString &email,
+        QString &number,  int year,  int month,  int day);
     //Сеттеры
-    void setFirstName(std::string &firstName);
-    void setLastName(std::string &lastName);
-    void setSurname(std::string &surname);
-    void setEmail(std::string &email);
-    void setNumber(std::string &number);
+    void setFirstName(QString &firstName);
+    void setLastName(QString &lastName);
+    void setSurname(QString &surname);
+    void setEmail(QString &email);
+    void setNumber(QString &number);
     void setBirthDate(BirthDate &date);
     //Геттеры
-    std::string getFirstName() const;
-    std::string getLastName() const;
-    std::string getSurname() const;
-    std::string getEmail() const;
-    std::vector<std::string> getNumber() const;
+    QString getFirstName() const;
+    QString getLastName() const;
+    QString getSurname() const;
+    QString getEmail() const;
+    QList<QString> getNumber() const;
     BirthDate getBirthDate() const;
 
    //Методы
@@ -49,10 +52,10 @@ class Contact {
         m_number = other.m_number;
         return *this;
     }
-    bool ValidationName(std::string &str);
-    bool ValidationEmail(std::string &str);
-    bool ValidationNumber(std::string &str);
-    bool addNumber(std::string &number);
+    bool ValidationName(QString &str);
+    bool ValidationEmail(QString &str);
+    bool ValidationNumber(QString &str);
+    bool addNumber(QString &number);
     int getIndex() const;
 };
 

@@ -3,9 +3,11 @@
 //
 
 #include "Contact.h"
-#include <iostream>
-#include <string>
-#include <vector>
+#include <QDebug>
+#include <QFile>
+#include <QTextStream>
+#include <QString>
+#include <QList>
 
 int Contact::index = 0;
 
@@ -17,8 +19,8 @@ Contact::Contact(): birthDate() {
     m_number = {" "};
 }
 
-Contact::Contact(std::string &FirstName, std::string &LastName,
-                 std::string &Surname, std::string &email, std::string &number,
+Contact::Contact(QString &FirstName, QString &LastName,
+                 QString &Surname, QString &email, QString &number,
                  const int year, const int month, const int day): birthDate(year, month, day) {
     if (ValidationName(FirstName)) {
         m_FirstName = FirstName;
@@ -40,31 +42,31 @@ Contact::Contact(std::string &FirstName, std::string &LastName,
 }
 
             //Сеттеры Contact
-void Contact::setFirstName(std::string &firstName) {
+void Contact::setFirstName(QString &firstName) {
     if (ValidationName(firstName)) {
         m_FirstName = firstName;
     }
 }
 
-void Contact::setLastName(std::string &lastName) {
+void Contact::setLastName(QString &lastName) {
     if (ValidationName(lastName)) {
         m_LastName = lastName;
     }
 }
 
-void Contact::setSurname(std::string &surname) {
+void Contact::setSurname(QString &surname) {
     if (ValidationName(surname)) {
         m_Surname = surname;
     }
 }
 
-void Contact::setEmail(std::string &email) {
+void Contact::setEmail(QString &email) {
     if (ValidationEmail(email)) {
         m_email = email;
     }
 }
 
-void Contact::setNumber(std::string &number) {
+void Contact::setNumber(QString &number) {
     if (ValidationNumber(number)) {
         m_number.push_back(number);
     }
@@ -77,23 +79,23 @@ void Contact::setBirthDate( BirthDate &date) {
 
 
 //Геттеры
-std::string Contact::getFirstName() const {
+QString Contact::getFirstName() const {
     return m_FirstName;
 }
 
-std::string Contact::getLastName() const {
+QString Contact::getLastName() const {
     return m_LastName;
 }
 
-std::string Contact::getSurname() const {
+QString Contact::getSurname() const {
     return m_Surname;
 }
 
-std::string Contact::getEmail() const {
+QString Contact::getEmail() const {
     return m_email;
 }
 
-std::vector<std::string> Contact::getNumber() const {
+QList<QString> Contact::getNumber() const {
     return m_number;
 }
 
@@ -103,33 +105,33 @@ BirthDate Contact::getBirthDate() const {
 
 //Методы
 //Валидация данных
-bool Contact::ValidationName(std::string &str) {
+bool Contact::ValidationName(QString &str) {
     // корректный ввод
-    if (str[0] != '-' && str.back() != '-' && !str.empty() && str[0] != ' ' && str.back() != ' ')  {
+    if (str[0] != '-' && str.back() != '-' && !str.isEmpty() && str[0] != ' ' && str.back() != ' ')  {
         return true;
     }
     // если есть пробелы
     if (str[0] == ' ' || str.back() == ' ') {
         // удаляем пробелы в начале
-        while (str[0] == ' ') { str.erase(0, 1); }
+        while (str[0] == ' ') { str.remove(0, 1); }
         // удаляем пробелы в конце
-        while (str.back() == ' ') {str.pop_back();}
+        while (str.back() == ' ') {str.chop(1);}
         //опять проверяем на дефисы
         if (str[0] == '-' || str.back() == '-') {
-            std::cout << "Некорректный ввод" << std::endl;
+            qDebug() << "Некорректный ввод" << Qt::endl;
             return false;
         }
         return true;
     }
     //проверка на дефисы
     if (str[0] == '-' || str.back() == '-') {
-        std::cout << "Некорректный ввод" << std::endl;
+       qDebug() << "Некорректный ввод" << Qt::endl;
         return false;
     }
     return false;
 }
 
-bool Contact::ValidationEmail(std::string &email) {
+bool Contact::ValidationEmail(QString &email) {
     bool haveAt = false;
     for (int i = 0; i < email.length(); i++ ) {
         if (email[i] == '@') {
@@ -137,10 +139,10 @@ bool Contact::ValidationEmail(std::string &email) {
             if (i == email.length() - 1) return false; // @ в конце
             haveAt = true;
         }
-        if (email[i] == ' ' ) {email = email.erase(i,1);}
+        if (email[i] == ' ' ) {email = email.remove(i,1);}
     }
-    for (char c : email) {
-        if (!isalpha(c) && !isdigit(c) && c != '@' && c != '.') {
+    for (QChar c : email) {
+        if (!c.isLetter() && !c.isDigit() && c != '@' && c != '.') {
             return false;
         }
     }
@@ -150,28 +152,28 @@ bool Contact::ValidationEmail(std::string &email) {
 
 }
 
-bool Contact::ValidationNumber(std::string &number) {
+bool Contact::ValidationNumber(QString &number) {
     bool i = 1;
-    for (char c : number) {
-        if ( !isdigit(c) && c != '+' && c != '(' && c != ')' && c != '-') {
+    for (QChar c : number) {
+        if ( !c.isDigit() && c != '+' && c != '(' && c != ')' && c != '-') {
             i *= 0;
         }
     }
     int count = 0;
-    for (char c : number) {
-        if (isdigit(c)){ count += 1;}
+    for (QChar c : number) {
+        if (c.isDigit()){ count += 1;}
     }
     if (count < 10){i *= 0;}
     return i;
 
 }
-bool Contact::addNumber(std::string &number) {
+bool Contact::addNumber(QString &number) {
     if (ValidationNumber(number)) {
         m_number.push_back(number);
-        std::cout<<"Номер успешно добавлен"<<std::endl;
+        qDebug()<<"Номер успешно добавлен"<<Qt::endl;
         return true;
     }
-    std::cout<<"Некорректный номер"<<std::endl;
+    qDebug()<<"Некорректный номер"<<Qt::endl;
     return false;
 }
 

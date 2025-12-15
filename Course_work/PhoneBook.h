@@ -2,28 +2,27 @@
 #ifndef PHONEBOOK_H
 #define PHONEBOOK_H
 #include "Contact.h"
-#include <iostream>
-#include <fstream>
+
 class PhoneBook {
-    std::vector <Contact> contacts;
+    QList <Contact> contacts;
     public:
     PhoneBook();
-    PhoneBook(const std::vector <Contact> &);
+    PhoneBook(const QList <Contact> &);
     PhoneBook(const PhoneBook &);
             //Методы
-    bool addContact(std::string &FirstName, std::string &LastName,
-        std::string &Surname, std::string &email,
-        std::string &number);
+    bool addContact(QString &FirstName, QString &LastName,
+        QString &Surname, QString &email,
+        QString &number);
     bool removeContact(int &ind);
 
-    bool editFirstName(int &index, std::string &);
-    bool editLastName(int &index, std::string &);
-    bool editSurname(int &index, std::string &);
-    bool editEmail(int &index, std::string &);
-    bool editNumber(int &index, std::string &, int &i);
+    bool editFirstName(int &index, QString &);
+    bool editLastName(int &index, QString &);
+    bool editSurname(int &index, QString &);
+    bool editEmail(int &index, QString &);
+    bool editNumber(int &index, QString &);
     bool editBirthDate(int &index, BirthDate &date);
 
-    bool SaveInFile(const std::string& fileName);
+    bool SaveInFile(const QString& fileName);
 };
 
 

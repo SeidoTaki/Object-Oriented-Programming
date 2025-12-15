@@ -3,27 +3,29 @@
 //
 
 #include "PhoneBook.h"
-
+#include <QTextStream>
+#include <QIODevice>
+#include <QFileDevice>
 PhoneBook::PhoneBook() {
 }
 
-PhoneBook::PhoneBook(const std::vector<Contact> &) {
+PhoneBook::PhoneBook(const QList<Contact> &) {
 }
 
 PhoneBook::PhoneBook(const PhoneBook &) {
 }
 
-bool PhoneBook::addContact(std::string &FirstName, std::string &LastName, std::string &Surname, std::string &email,
-    std::string &number) {
-    if (FirstName.empty() || LastName.empty()
-        || Surname.empty() || email.empty()
-        || number.empty()) {std::cout<<"Ошибка создания контакта"<<std::endl;
+bool PhoneBook::addContact(QString &FirstName, QString &LastName, QString &Surname, QString &email,
+    QString &number) {
+    if (FirstName.isEmpty() || LastName.isEmpty()
+        || Surname.isEmpty() || email.isEmpty()
+        || number.isEmpty()) {qDebug()<<"Ошибка создания контакта"<<Qt::endl;
         return false;
     }
     //Для необязательных поле  будет автоматически заполняться дефолтными значениями
     Contact newContact(FirstName, LastName, Surname, email, number, 1901, 1, 1 );
     contacts.push_back(newContact);
-    std::cout<<"Новый контакт создан успешно"<<std::endl;
+    qDebug()<<"Новый контакт создан успешно"<<Qt::endl;
     return true;
 }
 
@@ -32,7 +34,7 @@ bool PhoneBook::removeContact(int &ind) {
         if (contact->getIndex() == ind) {
             // Удаляем контакт из вектора
             contacts.erase(contact);
-            std::cout<<"Контакт удален"<<std::endl;
+            qDebug()<<"Контакт удален"<<Qt::endl;
             return true;
         }
     }
@@ -40,55 +42,55 @@ bool PhoneBook::removeContact(int &ind) {
 }
 
 
-bool PhoneBook::editFirstName(int &index, std::string &firstName ) {
+bool PhoneBook::editFirstName(int &index, QString &firstName ) {
     for (auto contact = contacts.begin(); contact != contacts.end(); ++contact) {//первый вариант цикла for(возможно более безопасный)
         if (contact->getIndex() == index) {
             contact->setFirstName(firstName);
-            std::cout<<"Имя успешно изменено"<<std::endl;
+            qDebug()<<"Имя успешно изменено"<<Qt::endl;
             return true;
         }
     }
     return false;
 }
 
-bool PhoneBook::editLastName(int &index, std::string &lastName) {
+bool PhoneBook::editLastName(int &index, QString &lastName) {
     for (Contact contact : contacts) {//второй вариант цикла for
         if (contact.getIndex() == index) {
             contact.setLastName(lastName);
-            std::cout<<"Фамилия успешна изменена"<<std::endl;
+            qDebug()<<"Фамилия успешна изменена"<<Qt::endl;
             return true;
         }
     }
     return false;
 }
 
-bool PhoneBook::editSurname(int &index, std::string &surname) {
+bool PhoneBook::editSurname(int &index, QString &surname) {
     for (Contact contact : contacts) {
         if (contact.getIndex() == index) {
             contact.setSurname(surname);
-            std::cout<<"Отчество успешно изменено"<<std::endl;
+            qDebug()<<"Отчество успешно изменено"<<Qt::endl;
             return true;
         }
     }
     return false;
 }
 
-bool PhoneBook::editEmail(int &index, std::string &email) {
+bool PhoneBook::editEmail(int &index, QString &email) {
     for (Contact contact : contacts) {
         if (contact.getIndex() == index) {
             contact.setEmail(email);
-            std::cout<<"Почта успешна изменена"<<std::endl;
+            qDebug()<<"Почта успешна изменена"<<Qt::endl;
             return true;
         }
     }
     return false;
 }
 
-bool PhoneBook::editNumber(int &index, std::string &number, int &i ) {
+bool PhoneBook::editNumber(int &index, QString &number ) {
     for (Contact contact : contacts) {
         if (contact.getIndex() == index) {
             contact.addNumber(number);
-            std::cout<<"Номер успешно добавлен"<<std::endl;
+            qDebug()<<"Номер успешно добавлен"<<Qt::endl;
             return true;
         }
     }
@@ -98,29 +100,32 @@ bool PhoneBook::editBirthDate(int &index, BirthDate &date) {
     for (Contact contact : contacts) {
         if (contact.getIndex() == index) {
             contact.setBirthDate(date);
-            std::cout<<"Дата рождения успешно изменена"<<std::endl;
+            qDebug()<<"Дата рождения успешно изменена"<<Qt::endl;
             return true;
         }
     }
     return false;
 }
 
-bool PhoneBook::SaveInFile(const std::string &fileName) {
-    std::ofstream file(fileName);
-    if (!file.is_open()) {
-        return false;
-    }
+bool PhoneBook::SaveInFile(const QString &fileName) {
+     QFile file(fileName);
+
+     if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
+             return false;
+         }
+    QTextStream out(&file);
+
     for (Contact contact : contacts) {
-        std::string Line;
-        Line += "|| " + std::to_string(contact.getIndex()) + " | ";
+        QString Line;
+        Line += "|| " + QString::number(contact.getIndex()) + " | ";
         Line += contact.getFirstName() + " | ";
         Line += contact.getLastName() + " | ";
         Line += contact.getSurname() + " | ";
         Line += contact.getEmail() + " | ";
         BirthDate birth_date = contact.getBirthDate();
-        Line += std::to_string(birth_date.getDay()) + "." + std::to_string(birth_date.getMonth()) + "." + std::to_string(birth_date.getYear()) + " | ";
-        std::vector<std::string> numbers = contact.getNumber();
-        std::string numbersStr;
+        Line += QString::number(birth_date.getDay()) + "." + QString::number(birth_date.getMonth()) + "." + QString::number(birth_date.getYear()) + " | ";
+        QList<QString> numbers = contact.getNumber();
+        QString numbersStr;
         for (int i = 0; i < numbers.size(); ++i) {
             numbersStr += numbers[i];
             if (i < numbers.size() - 1) {
@@ -128,9 +133,10 @@ bool PhoneBook::SaveInFile(const std::string &fileName) {
             }
         }
         Line += numbersStr + " ||" ;
-        file << Line << std::endl;
+        out << Line << Qt::endl;
     }
-    std::cout << "Данные успешно сохранены в файл" << std::endl;
+    qDebug() << "Данные успешно сохранены в файл" << Qt::endl;
     file.close();
     return true;
 }
+
