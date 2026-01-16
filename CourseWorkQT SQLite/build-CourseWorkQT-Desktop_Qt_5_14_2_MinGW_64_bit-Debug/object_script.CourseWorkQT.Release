@@ -1,0 +1,10 @@
+release/DbManager.o
+release/contactdialog.o
+release/main.o
+release/Contact.o
+release/PhoneBook.o
+release/BirthDate.o
+release/mainwindow.o
+release/moc_DbManager.o
+release/moc_contactdialog.o
+release/moc_mainwindow.o
