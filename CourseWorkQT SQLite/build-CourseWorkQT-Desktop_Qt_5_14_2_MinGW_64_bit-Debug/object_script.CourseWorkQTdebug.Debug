@@ -1,0 +1,10 @@
+debug/DbManager.o
+debug/contactdialog.o
+debug/main.o
+debug/Contact.o
+debug/PhoneBook.o
+debug/BirthDate.o
+debug/mainwindow.o
+debug/moc_DbManager.o
+debug/moc_contactdialog.o
+debug/moc_mainwindow.o
